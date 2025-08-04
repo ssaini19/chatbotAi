@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Care Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .chat-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    #chat-window {
+      flex: 1;
+      overflow-y: auto;
+      background: white;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .message {
+      padding: 8px 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      max-width: 80%;
+    }
+
+    .bot {
+      background-color: #e0f0ff;
+      align-self: flex-start;
+    }
+
+    .user {
+      background-color: #d2ffd2;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    #chat-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 14px;
+      font-size: 16px;
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div id="chat-window">
+      <div class="message bot">👋 Hello! How can I help you today?</div>
+    </div>
+    <form id="chat-form">
+      <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('user-input');
+    const chatWindow = document.getElementById('chat-window');
+
+    function appendMessage(text, sender = 'bot') {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.innerHTML = text;
+      chatWindow.appendChild(msg);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function respondToUser(inputText) {
+      const msg = inputText.toLowerCase();
+
+      if (msg.includes("falls")) {
+        appendMessage(`📝 <strong>Falls Prevention Policy Snapshot:</strong><br>
+        – Conduct falls risk assessments every quarter<br>
+        – Document all incidents in the register<br>
+        – Review care plans post-fall<br><br>
+        📎 <a href="https://yourcompany.sharepoint.com/falls-policy" target="_blank">View Falls Policy</a>`);
+      }
+      else if (msg.includes("incident")) {
+        appendMessage(`📋 <strong>Incident Management Policy Snapshot:</strong><br>
+        – All incidents must be logged in the system<br>
+        – Clinical incidents require RN review within 24 hours<br><br>
+        📎 <a href="https://yourcompany.sharepoint.com/incident-policy" target="_blank">View Incident Policy</a>`);
+      }
+      else if (msg.includes("wound") || msg.includes("skin tear")) {
+        appendMessage(`🩹 <strong>Wound & Skin Integrity Policy:</strong><br>
+        – All wounds must be assessed with a clinical tool<br>
+        – Skin tears must be documented with photos<br>
+        – Weekly wound reviews required<br><br>
+        📎 <a href="https://yourcompany.sharepoint.com/wound-care" target="_blank">View Wound & Skin Policy</a>`);
+      }
+      else if (msg.includes("nqip") || msg.includes("quality indicator") || msg.includes("indicator")) {
+        appendMessage(`📊 <strong>National Quality Indicator Program (NQIP):</strong><br>
+        – Monitors pressure injuries, falls, weight loss, and medication use<br>
+        – Ensure data entry into GPMS is accurate and timely<br>
+        – Review monthly reports for trends<br><br>
+        📎 <a href="https://yourcompany.sharepoint.com/nqip-guideline" target="_blank">View NQIP Guidelines</a>`);
+      }
+      else {
+        appendMessage("🤖 I'm still learning! Try asking about <strong>falls</strong>, <strong>incidents</strong>, <strong>wounds</strong>, or <strong>NQIP</strong>.");
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      appendMessage(userMsg, 'user');
+      input.value = '';
+      respondToUser(userMsg);
+    });
+  </script>
+</body>
+</html>
